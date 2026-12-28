@@ -1,20 +1,19 @@
 # ✈️ Flight Delay Prediction
 ### Machine Learning-Based Flight Delay Classification Using XGBoost and Random Forest
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://<nama-app>.streamlit.app/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://flightdelaypredicti0n.streamlit.app/)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![XGBoost](https://img.shields.io/badge/XGBoost-Gradient%20Boosting-FF6600)](https://xgboost.readthedocs.io/)
 [![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Random%20Forest-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Charts-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/python/)
 [![Kaggle](https://img.shields.io/badge/Kaggle-Flight%20Data%202024-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/hrishitpatil/flight-data-2024)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Best%20F1--Score-TBD-brightgreen" alt="Best F1-Score">
-  <img src="https://img.shields.io/badge/Best%20ROC--AUC-TBD-0EA5E9" alt="Best ROC-AUC">
-  <img src="https://img.shields.io/badge/Models-2-blue" alt="Two ensemble models">
-  <img src="https://img.shields.io/badge/Classes-2-purple" alt="Two classes">
+  <img src="https://img.shields.io/badge/Best%20F1--Score-38.51%25-brightgreen" alt="Best F1-Score">
+  <img src="https://img.shields.io/badge/Best%20ROC--AUC-0.6779-0EA5E9" alt="Best ROC-AUC">
+  <img src="https://img.shields.io/badge/Best%20Accuracy-78.80%25-blue" alt="Best Accuracy">
+  <img src="https://img.shields.io/badge/Models-2-purple" alt="Two ensemble models">
   <img src="https://img.shields.io/badge/Sampled%20Data-50%2C000%20Rows-FF6600" alt="50,000 sampled rows">
 </div>
 
@@ -43,7 +42,6 @@
 - [Future Improvements](#-future-improvements)
 - [References](#-references)
 - [Contributors](#-contributors)
-- [License](#-license)
 - [Acknowledgments](#-acknowledgments)
 - [Contact](#-contact)
 - [Quick Stats](#-quick-stats)
@@ -54,7 +52,7 @@
 
 **Flight Delay Prediction** is an interactive web application built with **Streamlit** to estimate whether a scheduled commercial flight will arrive on time or be delayed using **pre-departure information only**. It directly compares two tree-based ensemble paradigms on tabular aviation data: **Random Forest (Bagging)** and **XGBoost (Gradient Boosting)**.
 
-Flight delays affect airline operating costs, passenger connections, and airport throughput. Beyond predicting delay risk side by side, this project demonstrates disciplined tabular ML engineering—explicitly preventing **data leakage** by excluding post-departure columns, applying **SMOTE** exclusively to the training partition, and evaluating models on an untouched held-out test set.
+Flight delays affect airline operating costs, passenger connections, and airport throughput. Beyond predicting delay risk side by side, this project demonstrates disciplined tabular ML engineering—explicitly preventing **data leakage** by excluding post-departure columns, applying **SMOTE** exclusively to the training partition, and evaluating both models on an untouched held-out test set.
 
 ### 🎓 Academic Context
 
@@ -69,9 +67,9 @@ Flight delays affect airline operating costs, passenger connections, and airport
 ### 🌟 Project Highlights
 
 - Side-by-side comparison of **Random Forest (Bagging)** and **XGBoost (Gradient Boosting)** on identical splits.
-- **50,000 clean rows** sampled across all 12 months of 2024 from the 7M+ row Kaggle BTS-derived dataset.
-- Strict **anti-leakage feature design**: 15 pre-departure features retained, 18 post-departure/filter columns dropped.
-- Leakage-free preprocessing (`ColumnTransformer` + train-only `SMOTE`) and reproducible `random_state = 42`.
+- **50,000 clean rows** sampled across all 12 months of 2024 from the Kaggle BTS-derived dataset (`flight_data_2024.csv`).
+- Strict **anti-leakage feature design**: 15 pre-departure features retained (`205` encoded columns after One-Hot Encoding), 18 post-departure/filter columns dropped.
+- Leakage-free preprocessing (`ColumnTransformer` + train-only `SMOTE` expanding minority training samples from `8,566` to `31,434`).
 - Dark-mode Streamlit dashboard with orange accents for real-time prediction, model analytics, and dataset transparency.
 - Model training and artifact export conducted in **Google Colab** (`flight_delay_training.ipynb`).
 
@@ -88,36 +86,43 @@ Flight delays affect airline operating costs, passenger connections, and airport
 | Dataset | Flight Delay Dataset — 2024 |
 | Source | [Kaggle — `hrishitpatil/flight-data-2024`](https://www.kaggle.com/datasets/hrishitpatil/flight-data-2024) |
 | Underlying Origin | U.S. Bureau of Transportation Statistics (BTS TranStats) |
-| Full Source File | `flight_data_2024.csv` (~7M+ rows, 35 columns) |
+| Full Source File | `flight_data_2024.csv` (millions of rows, 35 columns) |
 | Sampled Clean Dataset | **50,000 rows** (chunked across Jan–Dec 2024; `cancelled == 0`, `diverted == 0`) |
-| Dataset License | CC0 |
 | Target Classes | **2** (`0` = On-Time, `1` = Delayed ≥ 15 min) |
-| Features Used | **15** pre-departure features (12 raw + 3 engineered) |
+| Raw + Engineered Features | **15** pre-departure features (12 raw + 3 engineered) |
+| Encoded Feature Dimension | **205 columns** after `OneHotEncoder` + `StandardScaler` |
 | Split Strategy | Stratified 80 / 20 (`random_state = 42`) |
 
 > The bundled `flight_data_2024_sample.csv` file on Kaggle (10,000 rows) is **not** used because it falls below the project's 20,000-row minimum threshold. Instead, 50,000 clean rows are drawn evenly across the full 2024 file via chunked reading in Colab.
 
 ### Class Distribution
 
-> Fill in the exact class counts from `models/metadata.json` or the **Dataset & Anti-Leakage** tab in the Streamlit app.
-
 | Split | On-Time (`0`) | Delayed (`1`) | Total |
 |---|---:|---:|---:|
-| Training (before SMOTE) | — | — | 40,000 |
-| Training (after SMOTE, if triggered) | — | — | — |
-| Held-out Testing (untouched) | — | — | 10,000 |
-| **Total Sampled (Original)** | **—** | **—** | **50,000** |
+| Training (before SMOTE) | 31,434 (78.59%) | 8,566 (21.42%) | 40,000 |
+| Training (after SMOTE) | 31,434 (50.00%) | 31,434 (50.00%) | 62,868 |
+| Held-out Testing (untouched) | 7,859 (78.59%) | 2,141 (21.41%) | 10,000 |
+| **Total Sampled (Original)** | **39,293 (78.59%)** | **10,707 (21.41%)** | **50,000** |
 
 ### 📈 Data Distribution Visualization
 
 ```text
-Training (raw)   80%  ████████████████████████████████  40,000
-Testing          20%  ████████                          10,000
+Original Split (50,000 rows)
+  Training (raw)   80%  ████████████████████████████████  40,000
+  Testing          20%  ████████                          10,000
+
+Target Balance (50,000 rows)
+  On-Time (0)    78.6%  ███████████████████████████████   39,293
+  Delayed (1)    21.4%  █████████                         10,707
+
+Training Set After SMOTE (62,868 rows)
+  On-Time (0)    50.0%  ████████████████████              31,434
+  Delayed (1)    50.0%  ████████████████████              31,434
 ```
 
 ### ⚖️ Feature Selection & Anti-Leakage Strategy
 
-To prevent the model from "cheating" with values unavailable before takeoff, columns are split strictly by availability at booking/schedule time:
+To prevent the models from relying on values unavailable before takeoff, columns are separated strictly by schedule-time availability:
 
 - **12 Raw Pre-Departure Features:** `month`, `day_of_month`, `day_of_week`, `op_unique_carrier`, `origin`, `origin_state_nm`, `dest`, `dest_state_nm`, `crs_dep_time`, `crs_arr_time`, `crs_elapsed_time`, `distance`
 - **3 Engineered Features:** `dep_hour`, `arr_hour`, `is_weekend`
@@ -136,22 +141,22 @@ nas_delay, security_delay, late_aircraft_delay
 
 ## ⚙️ Data Preprocessing
 
-All models share the exact same train-test split and fitted `ColumnTransformer` to ensure a fair, reproducible comparison.
+Both models share the exact same stratified split and fitted `ColumnTransformer` to ensure a fair, reproducible comparison.
 
 ```text
-Kaggle Flight Delay Dataset — 2024 (~7M+ rows)
+Kaggle Flight Delay Dataset — 2024
     ↓
 Chunked Balanced Sampling Across Months (50,000 clean rows)
     ↓
 Feature Engineering (dep_hour, arr_hour, is_weekend) & Leakage Column Removal
     ↓
-Stratified Train-Test Split (80% Train / 20% Test, random_state=42)
+Stratified Train-Test Split (80% Train = 40,000 / 20% Test = 10,000)
     ↓
-ColumnTransformer Fit on Train Only (StandardScaler + OneHotEncoder)
+ColumnTransformer Fit on Train Only → 205 Encoded Features
     ↓
-Conditional Train-Only SMOTE (if minority class < 40%)
+Train-Only SMOTE (active: True | {'0': 31434, '1': 8566} → {'0': 31434, '1': 31434})
     ↓
-Model Training (Random Forest & XGBoost) → Held-out Test Evaluation
+Model Training (Random Forest & XGBoost) → Untouched Test Evaluation (10,000 rows)
 ```
 
 ### Preprocessing Configuration
@@ -161,9 +166,9 @@ Model Training (Random Forest & XGBoost) → Held-out Test Evaluation
 | Numerical (10) | `month`, `day_of_month`, `day_of_week`, `crs_dep_time`, `crs_arr_time`, `crs_elapsed_time`, `distance`, `dep_hour`, `arr_hour`, `is_weekend` | `StandardScaler()` |
 | Categorical — Low Cardinality (1) | `op_unique_carrier` | `OneHotEncoder(handle_unknown="ignore", sparse_output=False)` |
 | Categorical — High Cardinality (4) | `origin`, `origin_state_nm`, `dest`, `dest_state_nm` | `OneHotEncoder(handle_unknown="infrequent_if_exist", max_categories=45, sparse_output=False)` |
-| Class Balancing | Training split only | `SMOTE(random_state=42)` when minority ratio `< 40%` |
+| Class Balancing | Training split only | `SMOTE(random_state=42)` (minority class ratio was `21.42%` < `40%`) |
 
-The fitted preprocessor is serialized to [`models/preprocessor.pkl`](models/preprocessor.pkl) via `joblib`, ensuring identical transformations during Streamlit inference. Limiting high-cardinality encoders to `max_categories=45` keeps memory usage and serialized artifact size practical for Streamlit Community Cloud.
+After transformation, the 15 input features expand to **205 columns**. The fitted preprocessor is serialized to [`models/preprocessor.pkl`](models/preprocessor.pkl) via `joblib`, ensuring identical feature transformations during Streamlit inference.
 
 ---
 
@@ -171,12 +176,12 @@ The fitted preprocessor is serialized to [`models/preprocessor.pkl`](models/prep
 
 ### 1️⃣ Random Forest (`RandomForestClassifier` — Bagging)
 
-Random Forest serves as the bagging ensemble baseline, constructing independent decision trees on bootstrapped training samples with random feature subsets and aggregating predictions by voting/probability averaging.
+Random Forest serves as the bagging ensemble baseline, constructing independent decision trees on bootstrapped training samples with random feature subsets and aggregating predictions by probability averaging.
 
 **Pipeline Overview:**
 
 ```text
-Preprocessed Feature Matrix (X_train_proc)
+Preprocessed Matrix (62,868 × 205 after SMOTE)
     ↓
 Bootstrap Sampling + Random Feature Subsets (150 Trees in Parallel)
     ↓
@@ -186,10 +191,6 @@ Soft Probability Averaging across Ensemble
     ↓
 Binary Prediction (0 = On-Time, 1 = Delayed)
 ```
-
-**Key Features:**
-- Strong resistance to noise and variance via parallel bagging.
-- Depth and leaf regularization (`max_depth=14`, `min_samples_leaf=5`) prevent overly large trees and keep artifact size compact.
 
 **Training Configuration:**
 - `n_estimators = 150`
@@ -202,12 +203,12 @@ Binary Prediction (0 = On-Time, 1 = Delayed)
 
 ### 2️⃣ XGBoost (`XGBClassifier` — Gradient Boosting)
 
-XGBoost builds shallow decision trees sequentially, where each new tree optimizes the residual gradient errors left by the preceding ensemble with L1/L2 regularization and subsampling.
+XGBoost builds shallow decision trees sequentially, where each new tree optimizes residual log-loss errors left by the preceding ensemble with regularization and subsampling.
 
 **Pipeline Overview:**
 
 ```text
-Preprocessed Feature Matrix (X_train_proc)
+Preprocessed Matrix (62,868 × 205 after SMOTE)
     ↓
 Sequential Boosted Trees (250 Rounds, learning_rate=0.07)
     ↓
@@ -217,10 +218,6 @@ Log-Loss Optimization (eval_metric="logloss")
     ↓
 Sigmoid Probability → Binary Prediction (0 = On-Time, 1 = Delayed)
 ```
-
-**Key Features:**
-- Sequential residual correction captures non-linear schedule and route interactions effectively on tabular data.
-- Row (`subsample=0.8`) and feature (`colsample_bytree=0.8`) subsampling help reduce overfitting.
 
 **Training Configuration:**
 - `n_estimators = 250`
@@ -238,29 +235,36 @@ Sigmoid Probability → Binary Prediction (0 = On-Time, 1 = Delayed)
 
 ### 🏆 Overall Model Performance
 
-Evaluated on the exact same untouched held-out test set of **10,000 flights** (no SMOTE applied).
-
-> Copy exact figures from `models/metadata.json` or the **Evaluasi & Perbandingan** tab inside the Streamlit app.
+Evaluated on the exact same untouched held-out test set of **10,000 flights** (`7,859` On-Time, `2,141` Delayed — no SMOTE applied) using the default `0.50` decision threshold:
 
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
-| Random Forest (Bagging) | — | — | — | — | — |
-| XGBoost (Gradient Boosting) | — | — | — | — | — |
+| **Random Forest (Bagging)** | 70.78% | 35.04% | **42.74%** | **38.51%** | 0.6535 |
+| **XGBoost (Boosting)** | **78.80%** | **53.42%** | 7.66% | 13.40% | **0.6779** |
 
-### 📈 Metric Selection Guide
+### 📈 Performance Visualization
 
-Because scheduled flights are typically skewed toward on-time arrivals, **Accuracy alone can be misleading** (a naive model predicting `On-Time` for every flight still scores high accuracy while catching zero delays). Therefore, **F1-Score** and **ROC-AUC** serve as the primary evaluation benchmarks alongside Accuracy, Precision, and Recall.
+```text
+Accuracy (Test Set Majority Baseline = 78.59%)
+  XGBoost        ████████████████████████████████          78.80%
+  Random Forest  ████████████████████████████              70.78%
 
-Interactive Plotly charts comparing metrics, confusion matrices, and **Top 12 Feature Importances** are available inside the **Evaluasi & Perbandingan** tab of the web app and in `flight_delay_training.ipynb`.
+F1-Score (Primary Imbalance-Aware Metric at Threshold = 0.50)
+  Random Forest  ███████████████                           38.51%
+  XGBoost        █████                                     13.40%
 
-### ⚡ Structural & Artifact Comparison
+ROC-AUC (Threshold-Independent Ranking Quality)
+  XGBoost        ███████████████████████████               0.6779
+  Random Forest  ██████████████████████████                0.6535
+```
 
-| Aspect | Random Forest | XGBoost |
-|---|---|---|
-| Ensemble Paradigm | Bagging (parallel, independent trees) | Boosting (sequential error-correcting trees) |
-| Number of Trees | 150 (`max_depth=14`) | 250 (`max_depth=6`, `lr=0.07`) |
-| Serialization Format | `models/model_rf.pkl` (`joblib`, compressed) | `models/model_xgb.json` (native JSON) |
-| Primary Strength | Low variance, robust baseline | High expressive power on tabular interactions |
+### ⚡ Key Insight: Accuracy vs. Recall Trade-Off
+
+Although **XGBoost** achieves a higher overall **Accuracy** (`78.80%`, `+8.02` percentage points over Random Forest) and stronger **ROC-AUC** (`0.6779`, `+0.0244`), that accuracy sits only slightly above the **78.59% majority-class baseline** (predicting `On-Time` for every flight). At the default `0.50` probability cutoff, XGBoost is highly conservative—flagging only **307 of 10,000 flights (3.07%)** as delayed—which yields better **Precision** (`53.42%`) but misses most actual delays (`Recall = 7.66%`, `F1-Score = 13.40%`).
+
+Conversely, **Random Forest** flags **2,611 flights (26.11%)** as delayed, trading lower accuracy and precision for substantially stronger delay detection (`Recall = 42.74%`, `+35.08` percentage points) and **F1-Score (`38.51%`, `+25.11` percentage points)**.
+
+Interactive Plotly charts comparing these metrics, Confusion Matrices, and **Top 12 Feature Importances** are available inside the **Evaluasi & Perbandingan** tab of the web app and in `flight_delay_training.ipynb`.
 
 ---
 
@@ -268,26 +272,25 @@ Interactive Plotly charts comparing metrics, confusion matrices, and **Top 12 Fe
 
 ### Confusion Matrix Summary (10,000 Held-out Test Flights)
 
-> Copy exact counts from the Confusion Matrix view in `flight_delay_training.ipynb` or the app's **Evaluasi & Perbandingan** tab.
-
-| Model | True Negative (On-Time ✓) | False Positive (False Alarm) | False Negative (Missed Delay) | True Positive (Delayed ✓) |
-|---|---:|---:|---:|---:|
-| Random Forest | — | — | — | — |
-| XGBoost | — | — | — | — |
+| Model | True Negative (On-Time ✓) | False Positive (False Alarm) | False Negative (Missed Delay) | True Positive (Delayed ✓) | Correct / Incorrect |
+|---|---:|---:|---:|---:|---:|
+| **Random Forest (Bagging)** | 6,163 | 1,696 | 1,226 | **915** | 7,078 / 2,922 |
+| **XGBoost (Boosting)** | **7,716** | **143** | 1,977 | 164 | **7,880 / 2,120** |
 
 ### How to Interpret the Confusion Matrix
 
-- **True Positive (Delayed ✓):** Actual delayed flight correctly flagged before takeoff.
-- **False Negative (Missed Delay):** Actual delayed flight mistakenly predicted as on-time — costly for tight connections.
-- **False Positive (False Alarm):** Actual on-time flight flagged as delayed — may trigger unnecessary buffer planning.
-- **True Negative (On-Time ✓):** Actual on-time flight correctly predicted as on-time.
+- **True Positive (Delayed ✓):** Actual delayed flight correctly flagged before takeoff (RF caught `915` delays vs. XGBoost's `164`).
+- **False Negative (Missed Delay):** Actual delayed flight mistakenly predicted as on-time — costly for tight passenger connections (RF missed `1,226` vs. XGBoost's `1,977`).
+- **False Positive (False Alarm):** Actual on-time flight flagged as delayed (RF triggered `1,696` false alarms vs. XGBoost's `143`).
+- **True Negative (On-Time ✓):** Actual on-time flight correctly predicted as on-time (XGBoost got `7,716` right vs. RF's `6,163`).
 
 ### ⚠️ Evaluation Limitations
 
-- **No Real-Time Operational Signals:** Pre-departure features exclude live weather radar, airport congestion, air-traffic control ground stops, and incoming aircraft late arrivals, placing a natural ceiling on predictive accuracy.
-- **Sampled Snapshot:** Training uses 50,000 rows from the 2024 U.S. BTS dataset rather than all 7M+ rows; performance on other years or non-U.S. carriers is not evaluated.
-- **High-Cardinality Grouping:** Less frequent airports and states beyond the top 45 categories are grouped as infrequent by `OneHotEncoder(max_categories=45)`.
-- **SMOTE Probability Shift:** When training is resampled with SMOTE, predicted probabilities reflect the balanced training prior and may not be strictly calibrated to real-world delay base rates.
+- **No Real-Time Operational Signals:** Pre-departure features intentionally exclude live weather radar, airport congestion, air-traffic control ground stops, and incoming aircraft late arrivals, creating a natural performance ceiling (reflected in ROC-AUC values of `0.6535`–`0.6779`).
+- **Default `0.50` Classification Threshold:** XGBoost ranks delay probabilities better than Random Forest (`ROC-AUC = 0.6779` vs. `0.6535`), yet underperforms on Recall/F1 strictly because its `0.50` cutoff is too conservative on this test distribution. Tuning the decision threshold would unlock significantly higher Recall and F1-Score for XGBoost.
+- **Sampled Snapshot:** Training uses 50,000 rows from the 2024 U.S. BTS dataset rather than the full multi-million-row archive; generalization to other years or non-U.S. carriers is not evaluated.
+- **High-Cardinality Grouping:** Airports and states beyond the top 45 categories are grouped into an infrequent bucket by `OneHotEncoder(max_categories=45)`.
+- **SMOTE Probability Shift:** Training on 50/50 SMOTE-resampled data shifts predicted probability priors relative to the real-world `21.41%` delay rate, so displayed probabilities should be interpreted as relative risk scores rather than strictly calibrated frequencies.
 
 ---
 
@@ -297,13 +300,14 @@ Interactive Plotly charts comparing metrics, confusion matrices, and **Top 12 Fe
 
 | Model | Strengths | Weaknesses | Suggested Use |
 |---|---|---|---|
-| **Random Forest (Bagging)** | Simple to tune; resilient to noisy tabular features; interpretable baseline | Deeper trees require larger serialized pickle files; weaker residual refinement | Reliable baseline & side-by-side comparison |
-| **XGBoost (Gradient Boosting)** | Captures complex interactions via sequential boosting; portable native JSON format | More sensitive to hyperparameter tuning and class imbalance noise | Primary tabular delay-risk predictor |
+| **Random Forest (Bagging)** | Best **F1-Score (38.51%)** and **Recall (42.74%)** at default cutoff; catches 915 of 2,141 delays | Higher false-alarm count (`1,696` FP); lower Accuracy (`70.78%`) and ROC-AUC (`0.6535`) | Default choice when catching potential delays matters more than false alarms |
+| **XGBoost (Boosting)** | Highest **ROC-AUC (0.6779)**, **Accuracy (78.80%)**, and **Precision (53.42%)**; compact native JSON model | Very low **Recall (7.66%)** and **F1-Score (13.40%)** at default `0.50` threshold (`1,977` missed delays) | Best probability ranker and high-precision alert model (ideal candidate for threshold tuning) |
 
 ### 🏆 Model Selection
 
-- **Default comparison mode:** Both models run side by side on every user query inside the Streamlit app so predictions and probabilities can be inspected together.
-- **Top-performing model (from `models/metadata.json`):** *(state winner by F1-Score & ROC-AUC once filled in)*
+- **Side-by-side deployment:** Both models execute simultaneously on every query inside the Streamlit app so users can weigh Random Forest's higher sensitivity against XGBoost's conservative precision.
+- **Best delay detector (`F1-Score` / `Recall` at `0.50`):** **Random Forest** (`F1 = 38.51%`, `Recall = 42.74%`).
+- **Best ranking model (`ROC-AUC`):** **XGBoost** (`ROC-AUC = 0.6779`).
 
 ---
 
@@ -316,12 +320,12 @@ The Streamlit application (`app.py`) uses a custom **dark-mode interface with or
 - Displays **Random Forest and XGBoost predictions side by side** with delay probability metrics and status indicators.
 
 ### 2. 📈 Evaluation & Comparison (`Evaluasi & Perbandingan`)
-- Full test-set metric table (`Accuracy`, `Precision`, `Recall`, `F1-Score`, `ROC-AUC`).
-- Interactive Plotly grouped bar chart, Confusion Matrix heatmaps, and Top 12 Feature Importance visualizations.
+- Summary KPI cards (`50,000` clean rows, `15` pre-departure features, `F1-Score RF: 38.51%`, `F1-Score XGBoost: 13.40%`).
+- Full held-out test-set comparison table (`Accuracy`, `Precision`, `Recall`, `F1-Score`, `ROC-AUC`), interactive Plotly grouped bar chart, Confusion Matrices, and Top 12 Feature Importance visualizations.
 
 ### 3. 🗂️ Dataset & Anti-Leakage (`Dataset & Anti-Leakage`)
-- Class distribution summary before and after SMOTE resampling.
-- Transparent listing of the 15 retained pre-departure features, the 18 excluded leakage columns, and the exact training library versions logged in `models/metadata.json`.
+- Class distribution summary before and after train-only SMOTE resampling.
+- Transparent listing of the 15 retained pre-departure features, the 18 excluded leakage columns, and the library versions logged in `models/metadata.json`.
 
 ---
 
@@ -329,7 +333,7 @@ The Streamlit application (`app.py`) uses a custom **dark-mode interface with or
 
 ### Prerequisites
 
-- **Python 3.12** (recommended to match Streamlit Community Cloud default runtime).
+- **Python 3.12** (matches Streamlit Community Cloud default runtime).
 - **Git** and **pip** (or **PDM**).
 
 ### Step 1: Clone Repository
@@ -444,7 +448,7 @@ path = kagglehub.dataset_download("hrishitpatil/flight-data-2024")
 print(path)
 ```
 
-3. Run all cells sequentially to perform chunked sampling, EDA, preprocessing, SMOTE balancing (train only), training, evaluation, and artifact export (`metadata.json`, `model_rf.pkl`, `model_xgb.json`, `preprocessor.pkl`).
+3. Run all cells sequentially to perform chunked sampling, EDA, preprocessing, train-only SMOTE balancing, model training, evaluation, and artifact export (`metadata.json`, `model_rf.pkl`, `model_xgb.json`, `preprocessor.pkl`).
 4. Note that `imbalanced-learn`, `kagglehub`, and `matplotlib` are used only during training and excluded from deployment `requirements.txt` to keep cloud builds lightweight.
 
 ---
@@ -453,9 +457,9 @@ print(path)
 
 ### 🚀 Try Flight Delay Prediction Online
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://<nama-app>.streamlit.app/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://flightdelaypredicti0n.streamlit.app/)
 
-**Public demo:** [Flight Delay Prediction — Streamlit Community Cloud](https://<nama-app>.streamlit.app/)
+**Public demo:** [Flight Delay Prediction — Streamlit Community Cloud](https://flightdelaypredicti0n.streamlit.app/)
 
 - Compare **Random Forest** and **XGBoost** delay probabilities in real time.
 - Explore evaluation metrics, Confusion Matrices, and Top 12 Feature Importances via Plotly.
@@ -485,7 +489,7 @@ print(path)
 └── README.md                       # Project documentation
 ```
 
-*(Raw CSV datasets and `.venv/` are intentionally excluded from version control via `.gitignore`.)*
+*(Raw CSV datasets and `.venv/` are excluded from version control via `.gitignore`.)*
 
 ---
 
@@ -523,16 +527,16 @@ print(path)
 
 ### 🔮 Planned Features
 
-1. Integrate historical/forecast **weather API features** (precipitation, wind speed, visibility) for origin and destination airports.
-2. Add **delay-duration regression** or multi-class severity buckets (`On-Time`, `Minor 15–45 min`, `Severe > 45 min`).
-3. Include **SHAP explanations** per individual prediction inside the Streamlit dashboard.
-4. Add **batch CSV upload** so users can score multiple scheduled flights at once.
+1. **Decision Threshold Tuning:** Add an interactive probability threshold slider (e.g., `0.20`–`0.80`) inside the Streamlit dashboard so users can optimize XGBoost's Precision/Recall trade-off instead of being locked to `0.50`.
+2. **Weather API Integration:** Incorporate origin/destination meteorological features (precipitation, wind speed, visibility) to lift ROC-AUC beyond schedule-only baselines.
+3. **Delay Severity Modeling:** Extend binary prediction to multi-class buckets (`On-Time`, `Minor 15–45 min`, `Severe > 45 min`) or delay-duration regression.
+4. **Explainability & Batch Scoring:** Add per-flight **SHAP** contribution plots and batch CSV upload support.
 
 ### 🔬 Research Directions
 
-- Scale training beyond the 50,000-row sample toward the full 7M+ row dataset using memory-efficient out-of-core or GPU training.
-- Compare **SMOTE** vs. native class weighting (`scale_pos_weight` / `class_weight="balanced"`) with **probability calibration** (Platt / isotonic scaling).
-- Evaluate temporal validation (train on Q1–Q3 2024, test on Q4 2024) to measure seasonal robustness.
+- Scale training beyond the 50,000-row sample toward the full multi-million-row 2024 dataset using out-of-core or GPU training.
+- Compare **SMOTE** against native class weighting (`scale_pos_weight` / `class_weight="balanced"`) paired with **probability calibration** (Platt or isotonic scaling).
+- Evaluate temporal validation (train on Q1–Q3 2024, test on Q4 2024) to assess seasonal robustness.
 
 ---
 
@@ -570,12 +574,6 @@ print(path)
 
 ---
 
-## 📝 License
-
-The source code of this project is intended to be distributed under the **MIT License** (add a `LICENSE` file if publishing under MIT). The underlying Kaggle **Flight Delay Dataset — 2024** is distributed under the **CC0** license.
-
----
-
 ## 🙏 Acknowledgments
 
 - **Hrishit Patil** and the **U.S. Bureau of Transportation Statistics (BTS TranStats)** for compiling and providing the 2024 flight delay dataset on Kaggle.
@@ -588,9 +586,9 @@ The source code of this project is intended to be distributed under the **MIT Li
 
 ### Project Links
 
-- **Repository:** `https://github.com/Deonnx/<nama-repo>`
+- **Repository:** `https://github.com/Deonnx/flight_delay_prediction`
 - **Dataset:** [Flight Delay Dataset — 2024 on Kaggle](https://www.kaggle.com/datasets/hrishitpatil/flight-data-2024)
-- **Live Demo:** `https://<nama-app>.streamlit.app/`
+- **Live Demo:** [Flight Delay Prediction on Streamlit Cloud](https://flightdelaypredicti0n.streamlit.app/)
 - **Developer:** [Octa Nandika Ardhiansyah — GitHub (@Deonnx)](https://github.com/Deonnx)
 
 ---
@@ -608,15 +606,18 @@ The source code of this project is intended to be distributed under the **MIT Li
 
 | Metric | Value |
 |---|---|
-| Best F1-Score | — |
-| Best ROC-AUC | — |
-| Best Accuracy | — |
+| Best F1-Score | 38.51% (Random Forest) |
+| Best Recall | 42.74% (Random Forest) |
+| Best ROC-AUC | 0.6779 (XGBoost) |
+| Best Accuracy | 78.80% (XGBoost) |
+| Best Precision | 53.42% (XGBoost) |
 | Models Compared | 2 (Random Forest & XGBoost) |
 | Target Classes | 2 (`On-Time`, `Delayed ≥ 15 min`) |
-| Pre-Departure Features | 15 (12 raw + 3 engineered) |
+| Pre-Departure Features | 15 raw/engineered → 205 encoded columns |
 | Leakage / Filter Columns Dropped | 18 |
-| Sampled Clean Rows | 50,000 (Jan–Dec 2024) |
-| Held-out Test Rows | 10,000 (20% stratified) |
+| Sampled Clean Rows | 50,000 (`39,293` On-Time / `10,707` Delayed) |
+| Training Rows (After SMOTE) | 62,868 (`31,434` per class) |
+| Held-out Test Rows | 10,000 (`7,859` On-Time / `2,141` Delayed) |
 
 </div>
 
