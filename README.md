@@ -73,7 +73,6 @@ Flight delays affect airline operating costs, passenger connections, and airport
 - Dark-mode Streamlit dashboard with orange accents for real-time prediction, model analytics, and dataset transparency.
 - Model training and artifact export conducted in **Google Colab** (`flight_delay_training.ipynb`).
 
-> This application is an academic prototype for pre-departure flight delay classification based on historical 2024 U.S. schedule records. It does not incorporate real-time weather, air-traffic control disruptions, or aircraft turnaround feeds and should not be used for operational airline dispatch.
 
 ---
 
@@ -93,7 +92,6 @@ Flight delays affect airline operating costs, passenger connections, and airport
 | Encoded Feature Dimension | **205 columns** after `OneHotEncoder` + `StandardScaler` |
 | Split Strategy | Stratified 80 / 20 (`random_state = 42`) |
 
-> The bundled `flight_data_2024_sample.csv` file on Kaggle (10,000 rows) is **not** used because it falls below the project's 20,000-row minimum threshold. Instead, 50,000 clean rows are drawn evenly across the full 2024 file via chunked reading in Colab.
 
 ### Class Distribution
 

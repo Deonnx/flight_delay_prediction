@@ -16,7 +16,6 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Dark mode + aksen oranye + button-style radio di sidebar
 st.markdown(
     """
     <style>
